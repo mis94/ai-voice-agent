@@ -1,17 +1,23 @@
 import { Link } from 'react-router-dom'
-import { statusLabel } from '../status'
+import { useI18n } from '../i18n'
+import { statusKey } from '../status'
 import type { ConversationSummary } from '../types'
 
 export function ConversationList({ items }: { items: ConversationSummary[] }) {
-  if (items.length === 0) return <p>No conversations yet.</p>
+  const { t, formatDateTime } = useI18n()
+  if (items.length === 0) return <p className="muted">{t('history.empty')}</p>
   return (
     <ul className="history">
       {items.map((c) => (
-        <li key={c.id}>
-          <Link to={`/history/${c.id}`}>{new Date(c.started_at).toLocaleString()}</Link>{' '}
-          <span className={`badge badge-${c.status}`}>{statusLabel(c)}</span>
-          {c.assessment_status === 'missing' && <span className="badge">No assessment</span>}
-          <div className="muted">{c.preview || '(no speech recorded)'}</div>
+        <li key={c.id} className="card">
+          <div className="history-head">
+            <Link to={`/history/${c.id}`}>{formatDateTime(c.started_at)}</Link>
+            <span className={`badge badge-${c.status}`}>{t(statusKey(c))}</span>
+            {c.assessment_status === 'missing' && (
+              <span className="badge">{t('history.noAssessmentBadge')}</span>
+            )}
+          </div>
+          <div className="muted">{c.preview || t('history.noSpeech')}</div>
         </li>
       ))}
     </ul>

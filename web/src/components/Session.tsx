@@ -8,14 +8,17 @@ import {
 } from '@livekit/components-react'
 import { useEffect, useMemo, useState } from 'react'
 import { getConversation } from '../api'
+import { useI18n } from '../i18n'
+import { controlState, liveItem } from '../liveItem'
 import { conversationPhase } from '../phase'
 import type { SessionInfo, TranscriptEntry } from '../types'
-import { Transcript } from './Transcript'
+import { SessionView } from './SessionView'
 
 const RPC_SUBMIT = 'submit_turn'
 const RPC_STOP = 'stop_speaking'
 
 function Controls({ conversationId }: { conversationId: string }) {
+  const { t } = useI18n()
   const room = useRoomContext()
   const { state, agent } = useVoiceAssistant()
   const { localParticipant } = useLocalParticipant()
@@ -50,7 +53,6 @@ function Controls({ conversationId }: { conversationId: string }) {
   }, [agent, agentSeen, conversationId])
 
   const phase = conversationPhase(!!agent, agentSeen, storedStatus)
-  const finished = phase === 'completed' || phase === 'left' || phase === 'checking'
 
   // One entry per transcription segment; later updates of a segment replace earlier text.
   const entries = useMemo<TranscriptEntry[]>(() => {
@@ -72,42 +74,24 @@ function Controls({ conversationId }: { conversationId: string }) {
     try {
       await localParticipant.performRpc({ destinationIdentity: agent.identity, method, payload: '' })
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Could not reach the agent')
+      setError(e instanceof Error ? e.message : t('session.rpcError'))
     }
   }
 
-  const speaking = !finished && state === 'speaking'
-  const userTurnOpen = !finished && state === 'listening'
-  const statusText: Record<string, string> = {
-    waiting: 'Waiting for the agent to join…',
-    checking: 'Wrapping up…',
-    completed: 'Conversation is completed',
-    left: 'The agent left the conversation unexpectedly',
-  }
-  const status = speaking ? 'Agent is speaking' : userTurnOpen ? 'Listening…' : state
+  const live = liveItem(phase, state, entries[entries.length - 1]?.role ?? null)
+  const controls = controlState(phase, state)
 
   return (
-    <div>
-      <p role="status" className="agent-state">
-        {phase === 'active' ? status : statusText[phase]}
-      </p>
-      {userTurnOpen && (
-        <p className="hint">Your turn is open. Click “Submit” when you have finished speaking.</p>
-      )}
-      <div className="row">
-        <button onClick={() => call(RPC_SUBMIT)} disabled={!userTurnOpen}>
-          Submit turn
-        </button>
-        <button onClick={() => call(RPC_STOP)} disabled={!speaking}>
-          Stop agent
-        </button>
-        <button className="danger" onClick={() => room.disconnect()}>
-          {phase === 'completed' || phase === 'left' ? 'Close conversation' : 'End conversation'}
-        </button>
-      </div>
-      {error && <p className="error">{error}</p>}
-      <Transcript entries={entries} />
-    </div>
+    <SessionView
+      entries={entries}
+      live={live}
+      controls={controls}
+      conversationId={conversationId}
+      error={error}
+      onSubmit={() => void call(RPC_SUBMIT)}
+      onStop={() => void call(RPC_STOP)}
+      onEnd={() => room.disconnect()}
+    />
   )
 }
 
@@ -120,13 +104,14 @@ export function Session({
 }) {
   return (
     <LiveKitRoom
+      className="session-room"
       token={info.token}
       serverUrl={info.livekit_url}
       connect
       audio
       video={false}
       onDisconnected={() => onEnded()}
-      onError={(e) => onEnded(`Connection error: ${e.message}`)}
+      onError={(e) => onEnded(e.message)}
     >
       <RoomAudioRenderer />
       <Controls conversationId={info.conversation_id} />

@@ -46,8 +46,8 @@ Browser (React) --> FastAPI (tokens, history) --> Postgres <-- Agent worker (Liv
    make web            # Vite dev server on http://localhost:5173
    ```
 
-4. Open http://localhost:5173, choose an agent name and language, click **Start conversation**
-   and allow microphone access.
+4. Open http://localhost:5173 (the landing page), click **Start a conversation**, choose an agent
+   name and language on `/start`, click **Start conversation** and allow microphone access.
 
 Other targets: `make test` (pytest + Vitest), `make lint` (ruff + oxlint), `make db-down`.
 
@@ -58,6 +58,27 @@ speak, but the agent only replies after you click **Submit turn**. A pause never
 Speaking while the agent talks does not interrupt it; click **Stop agent** to cut it off.
 **End conversation** closes the session. A conversation ended before the agent's wrap-up is stored
 as `partial`, with a best-effort assessment. Past conversations are in **History** (read-only).
+
+The controls sit in a bar at the bottom of the session screen and the transcript follows the
+conversation unless you scroll up (use **Jump to latest** to return). When the agent finishes, the
+conversation shows a link to its assessment.
+
+### Web routes
+
+| Route | Page |
+| --- | --- |
+| `/` | Landing page: what the app does, how it works, what is assessed |
+| `/start` | Agent settings and the live conversation |
+| `/history` | Past conversations |
+| `/history/:id` | One conversation with its assessment and transcript |
+
+### Interface language
+
+The web UI is available in English and German; use the switch in the header. The choice is remembered
+in the browser (first visit: German if the browser language is German, otherwise English). It is
+independent of the agent's conversation language, which is chosen on `/start` (prefilled from the
+UI language when there is no previous conversation). Transcripts, assessments and error messages
+returned by the API are shown as recorded and are not translated.
 
 ## Models and limits
 
