@@ -96,7 +96,7 @@ describe('completion card', () => {
   test('links to the conversation and closes the session', async () => {
     const { props } = view({ live: 'completed', controls: controlState('completed', undefined) })
     expect(screen.getByText('The conversation is complete')).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'View assessment' })).toHaveAttribute('href', '/history/abc')
+    expect(screen.getByRole('link', { name: 'View summary' })).toHaveAttribute('href', '/history/abc')
     const closers = screen.getAllByRole('button', { name: 'Close conversation' })
     await userEvent.click(closers[0])
     expect(props.onEnd).toHaveBeenCalled()
@@ -105,7 +105,7 @@ describe('completion card', () => {
   test('unexpected leave says so and still links', () => {
     view({ live: 'left', controls: controlState('left', undefined) })
     expect(screen.getByText(/left the conversation unexpectedly/)).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'View assessment' })).toHaveAttribute('href', '/history/abc')
+    expect(screen.getByRole('link', { name: 'View summary' })).toHaveAttribute('href', '/history/abc')
   })
 })
 

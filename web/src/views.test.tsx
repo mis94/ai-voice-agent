@@ -44,7 +44,7 @@ test('detail view shows assessment, partial label, settings and interrupted turn
 
 test('detail view shows missing-assessment state', () => {
   renderApp(<ConversationDetailView conversation={{ ...detail, assessment: null, assessment_status: 'missing' }} />)
-  expect(screen.getByText(/No assessment is available/)).toBeInTheDocument()
+  expect(screen.getByText(/No summary is available/)).toBeInTheDocument()
 })
 
 test('history list shows empty state and items', () => {
@@ -59,7 +59,7 @@ test('history list shows empty state and items', () => {
 test('German UI translates labels but not recorded content', () => {
   renderApp(<ConversationDetailView conversation={detail} />, { lang: 'de' })
   expect(screen.getByText('Produkt')).toBeInTheDocument()
-  expect(screen.getByText('Einschätzung')).toBeInTheDocument()
+  expect(screen.getByText('Zusammenfassung')).toBeInTheDocument()
   expect(screen.getAllByText('Teilweise').length).toBeGreaterThan(0)
   expect(screen.getByText(/unterbrochen/)).toBeInTheDocument()
   expect(screen.getByText('A robotics startup.')).toBeInTheDocument()
@@ -75,8 +75,8 @@ test('history states are translated', () => {
 test('detail view pending-assessment state in both languages', () => {
   const pending = { ...detail, assessment: null, assessment_status: 'pending' as const }
   const { unmount } = renderApp(<ConversationDetailView conversation={pending} />)
-  expect(screen.getByText('Assessment not available yet.')).toBeInTheDocument()
+  expect(screen.getByText('Summary not available yet.')).toBeInTheDocument()
   unmount()
   renderApp(<ConversationDetailView conversation={pending} />, { lang: 'de' })
-  expect(screen.getByText('Einschätzung noch nicht verfügbar.')).toBeInTheDocument()
+  expect(screen.getByText('Zusammenfassung noch nicht verfügbar.')).toBeInTheDocument()
 })

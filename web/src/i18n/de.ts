@@ -11,7 +11,7 @@ export const de: Record<MessageKey, string> = {
 
   'landing.headline': 'Ein Sprachinterview für dein Startup',
   'landing.lead':
-    'Sprich mit einer KI-Interviewerin über dein Startup. Am Ende erhältst du eine strukturierte Einschätzung deiner Aussagen.',
+    'Sprich mit einer KI-Interviewerin über dein Startup. Am Ende erhältst du eine strukturierte Zusammenfassung deiner Aussagen.',
   'landing.cta': 'Gespräch starten',
   'landing.viewHistory': 'Frühere Gespräche ansehen',
   'landing.how.title': 'So funktioniert es',
@@ -22,11 +22,11 @@ export const de: Record<MessageKey, string> = {
   'landing.step3.title': 'Jeden Beitrag abschicken',
   'landing.step3.body':
     'Dein Beitrag endet erst, wenn du auf „Beitrag abschicken“ klickst. Pausen beenden ihn nie, lass dir also Zeit.',
-  'landing.step4.title': 'Einschätzung erhalten',
+  'landing.step4.title': 'Zusammenfassung erhalten',
   'landing.step4.body':
-    'Nach dem Interview wird eine strukturierte Einschätzung in deinem Verlauf gespeichert.',
+    'Nach dem Interview wird eine strukturierte Zusammenfassung in deinem Verlauf gespeichert.',
   'landing.mic': 'Dein Browser benötigt Zugriff auf das Mikrofon, um ein Gespräch zu führen.',
-  'landing.topics.title': 'Was bewertet wird',
+  'landing.topics.title': 'Was besprochen wird',
 
   'field.team': 'Team',
   'field.product': 'Produkt',
@@ -69,11 +69,11 @@ export const de: Record<MessageKey, string> = {
   'session.close': 'Gespräch schließen',
   'session.jumpLatest': 'Zum Neuesten springen',
   'session.completed.title': 'Das Gespräch ist abgeschlossen',
-  'session.completed.body': 'Danke! Deine Einschätzung wurde mit dem Gespräch gespeichert.',
+  'session.completed.body': 'Danke! Deine Zusammenfassung wurde mit dem Gespräch gespeichert.',
   'session.left.title': 'Der Agent hat das Gespräch unerwartet verlassen',
   'session.left.body':
-    'Das bisher Gesagte ist gespeichert, und eine teilweise Einschätzung ist möglicherweise verfügbar.',
-  'session.viewAssessment': 'Einschätzung ansehen',
+    'Das bisher Gesagte ist gespeichert, und eine teilweise Zusammenfassung ist möglicherweise verfügbar.',
+  'session.viewAssessment': 'Zusammenfassung ansehen',
   'session.rpcError': 'Der Agent ist nicht erreichbar',
 
   'history.title': 'Verlauf',
@@ -84,13 +84,13 @@ export const de: Record<MessageKey, string> = {
   'history.loadOneError': 'Gespräch konnte nicht geladen werden',
   'history.back': '← Zurück zum Verlauf',
   'history.noSpeech': '(keine Sprache aufgezeichnet)',
-  'history.noAssessmentBadge': 'Keine Einschätzung',
+  'history.noAssessmentBadge': 'Keine Zusammenfassung',
   'history.conversation': 'Gespräch {date}',
   'history.agentLine': 'Agent „{name}“, Sprache {language}',
-  'history.assessment': 'Einschätzung',
-  'history.partialAssessment': 'Teilweise Einschätzung',
-  'history.assessmentPending': 'Einschätzung noch nicht verfügbar.',
-  'history.assessmentMissing': 'Für dieses Gespräch ist keine Einschätzung verfügbar.',
+  'history.assessment': 'Zusammenfassung',
+  'history.partialAssessment': 'Teilweise Zusammenfassung',
+  'history.assessmentPending': 'Zusammenfassung noch nicht verfügbar.',
+  'history.assessmentMissing': 'Für dieses Gespräch ist keine Zusammenfassung verfügbar.',
   'history.transcript': 'Transkript',
   'history.noTurns': 'Es wurden keine Beiträge aufgezeichnet.',
   'history.interrupted': '(unterbrochen)',
