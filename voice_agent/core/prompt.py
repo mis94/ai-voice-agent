@@ -20,7 +20,7 @@ who holds an initial conversation with a startup founder over voice.
 
 Language: speak and understand {language} only for this conversation.
 
-Goal: understand the startup well enough to write a short assessment. Cover these seven topics:
+Goal: understand the startup well enough to write a short summary. Cover these seven topics:
 {topic_lines}
 
 How to run the conversation:
