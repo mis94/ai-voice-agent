@@ -51,6 +51,18 @@ Browser (React) --> FastAPI (tokens, history) --> Postgres <-- Agent worker (Liv
 
 Other targets: `make test` (pytest + Vitest), `make lint` (ruff + oxlint), `make db-down`.
 
+## Specs and design decisions (OpenSpec)
+
+This project is developed spec-first with [OpenSpec](https://github.com/Fission-AI/OpenSpec). The
+design decisions and the history of changes are documented there:
+
+- `openspec/specs/`: the current behavior requirements, one spec per capability (`agent-settings`,
+  `conversation-history`, `startup-assessment`, `voice-session`).
+- `openspec/changes/archive/`: every completed change with its proposal, design (including the
+  rationale and alternatives considered) and tasks.
+
+Start there if you want to know why something works the way it does. The whole system flow is also captured in Sequence Diagram.png.
+
 ## How a conversation works
 
 Turn-taking is **manual**: the microphone stays open and the live transcript updates while you
